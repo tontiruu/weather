@@ -1,0 +1,412 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================
+   CYBERPUNK WEATHER - GLOBAL STYLES
+   =================================== */
+
+/* カスタムプロパティ */
+:root {
+  --neon-blue: #00d4ff;
+  --neon-purple: #a855f7;
+  --neon-pink: #ec4899;
+  --neon-green: #00ff87;
+  --cyber-dark: #0a0a1a;
+  --aurora-cyan: #00e5ff;
+  --aurora-purple: #9945ff;
+}
+
+/* ===================================
+   KEYFRAME ANIMATIONS
+   =================================== */
+
+@keyframes aurora-shift {
+  0% {
+    transform: translateX(-25%) translateY(-25%) rotate(0deg) scale(1);
+    filter: hue-rotate(0deg);
+  }
+  25% {
+    transform: translateX(25%) translateY(-50%) rotate(90deg) scale(1.1);
+    filter: hue-rotate(45deg);
+  }
+  50% {
+    transform: translateX(25%) translateY(25%) rotate(180deg) scale(1);
+    filter: hue-rotate(90deg);
+  }
+  75% {
+    transform: translateX(-25%) translateY(50%) rotate(270deg) scale(1.1);
+    filter: hue-rotate(135deg);
+  }
+  100% {
+    transform: translateX(-25%) translateY(-25%) rotate(360deg) scale(1);
+    filter: hue-rotate(180deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-15px) translateX(8px);
+  }
+  50% {
+    transform: translateY(-25px) translateX(0);
+  }
+  75% {
+    transform: translateY(-15px) translateX(-8px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+    filter: blur(25px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-5deg) translateX(-5px);
+  }
+  50% {
+    transform: rotate(5deg) translateX(5px);
+  }
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-100vh) translateX(0) rotate(15deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(30px) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(100vh) translateX(100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lightning {
+  0%, 100% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  20% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.4;
+  }
+  30% {
+    opacity: 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 30px currentColor;
+  }
+  50% {
+    text-shadow:
+      0 0 20px currentColor,
+      0 0 40px currentColor,
+      0 0 60px currentColor,
+      0 0 80px currentColor;
+  }
+}
+
+@keyframes border-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 5px var(--neon-blue),
+      0 0 10px var(--neon-blue),
+      inset 0 0 5px rgba(0, 212, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 10px var(--neon-blue),
+      0 0 20px var(--neon-blue),
+      0 0 30px var(--neon-purple),
+      inset 0 0 10px rgba(0, 212, 255, 0.2);
+  }
+}
+
+/* ===================================
+   NEON TEXT EFFECTS
+   =================================== */
+
+.neon-text-cyan {
+  color: var(--neon-blue);
+  text-shadow:
+    0 0 10px var(--neon-blue),
+    0 0 20px var(--neon-blue),
+    0 0 40px var(--neon-blue),
+    0 0 80px var(--aurora-cyan);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.neon-text-purple {
+  color: var(--neon-purple);
+  text-shadow:
+    0 0 10px var(--neon-purple),
+    0 0 20px var(--neon-purple),
+    0 0 40px var(--neon-purple),
+    0 0 80px var(--aurora-purple);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.neon-text-pink {
+  color: var(--neon-pink);
+  text-shadow:
+    0 0 10px var(--neon-pink),
+    0 0 20px var(--neon-pink),
+    0 0 40px var(--neon-pink);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.neon-glow {
+  filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor);
+}
+
+/* ===================================
+   GLASSMORPHISM EFFECTS
+   =================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.2),
+    0 8px 48px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.25),
+    0 8px 48px rgba(0, 0, 0, 0.2),
+    0 0 40px rgba(0, 212, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-neon {
+  animation: border-glow 4s ease-in-out infinite;
+}
+
+/* ===================================
+   CUSTOM SCROLLBAR (CYBERPUNK STYLE)
+   =================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cyber-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--neon-blue) 0%,
+    var(--neon-purple) 50%,
+    var(--neon-pink) 100%
+  );
+  border-radius: 4px;
+  box-shadow:
+    0 0 10px var(--neon-blue),
+    0 0 20px var(--neon-purple);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--neon-blue) 0%,
+    var(--aurora-cyan) 50%,
+    var(--neon-purple) 100%
+  );
+  box-shadow:
+    0 0 15px var(--neon-blue),
+    0 0 30px var(--neon-purple),
+    0 0 45px var(--neon-pink);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon-purple) var(--cyber-dark);
+}
+
+/* ===================================
+   BASE STYLES
+   =================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cyber-dark);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 選択色 */
+::selection {
+  background: var(--neon-purple);
+  color: #ffffff;
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background: var(--neon-purple);
+  color: #ffffff;
+  text-shadow: none;
+}
+
+/* ===================================
+   UTILITY CLASSES
+   =================================== */
+
+.aurora-bg {
+  background: linear-gradient(
+    135deg,
+    var(--aurora-cyan) 0%,
+    var(--neon-blue) 25%,
+    var(--neon-purple) 50%,
+    var(--aurora-purple) 75%,
+    var(--neon-pink) 100%
+  );
+  background-size: 400% 400%;
+  animation: aurora-shift 15s ease-in-out infinite;
+}
+
+.text-gradient-neon {
+  background: linear-gradient(
+    90deg,
+    var(--neon-blue) 0%,
+    var(--neon-purple) 50%,
+    var(--neon-pink) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.border-gradient-neon {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--cyber-dark), var(--cyber-dark)) padding-box,
+              linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink)) border-box;
+}
+
+/* 星空効果用 */
+.stars {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 160px 120px, rgba(255, 255, 255, 0.7), transparent);
+  background-size: 200px 200px;
+  animation: twinkle 5s ease-in-out infinite;
+}

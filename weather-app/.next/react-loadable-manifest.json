@@ -1,0 +1,20 @@
+{
+  "app/page.tsx -> ../components/DataStream": {
+    "id": "app/page.tsx -> ../components/DataStream",
+    "files": [
+      "static/chunks/_app-pages-browser_components_DataStream_tsx.js"
+    ]
+  },
+  "app/page.tsx -> ../components/EdgeScanline": {
+    "id": "app/page.tsx -> ../components/EdgeScanline",
+    "files": [
+      "static/chunks/_app-pages-browser_components_EdgeScanline_tsx.js"
+    ]
+  },
+  "app/page.tsx -> ../components/WeatherParticles": {
+    "id": "app/page.tsx -> ../components/WeatherParticles",
+    "files": [
+      "static/chunks/_app-pages-browser_components_WeatherParticles_tsx.js"
+    ]
+  }
+}
